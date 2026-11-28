@@ -9,8 +9,8 @@ The GuicedEE Parent POM centralizes plugin management, encoding, Java toolchain,
 ## 🔧 Usage (Maven)
 ```
 <parent>
-  <groupId>com.guicedee</groupId>
-  <artifactId>guicedee-parent</artifactId>
+  <groupId>guiced.net</groupId>
+  <artifactId>parent</artifactId>
   <version>${guicedee.version}</version>
 </parent>
 ```
