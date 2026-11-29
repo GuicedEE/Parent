@@ -12,8 +12,8 @@
     <version>2.7.0-SNAPSHOT</version>
     <packaging>pom</packaging>
 
-    <name>Guiced EE Parent</name>
-    <description>The parent POM file for Guiced EE Builds</description>
+    <name>Guiced Parent</name>
+    <description>The parent POM file for Guiced Builds</description>
     <url>https://guicedee.com</url>
 
     <!--
@@ -160,13 +160,6 @@
                             </goals>
                             <configuration>
                                 <detectJavaApiLink>true</detectJavaApiLink>
-                                <offlineLinks>
-                                    <offlineLink>
-                                        <!--suppress UnresolvedMavenProperty -->
-                                        <url>https://docs.oracle.com/javase/${jdk.release}/docs/api/</url>
-                                        <location>${project.basedir}</location>
-                                    </offlineLink>
-                                </offlineLinks>
                                 <failOnError>true</failOnError>
                                 <!--<javadocExecutable>/opt/jdk${jdk.release}/bin/javadoc</javadocExecutable>-->
                                 <additionalOptions>
@@ -188,7 +181,7 @@
                                     <dependency>
                                         <groupId>com.google.errorprone</groupId>
                                         <artifactId>error_prone_annotations</artifactId>
-                                        <version>2.52.0</version>
+                                        <version>${errorprone.version}</version>
                                     </dependency>
                                     <dependency>
                                         <groupId>net.jcip</groupId>
@@ -263,20 +256,6 @@
                                     </dependency>
 
                                     <dependency>
-                                        <groupId>com.google.errorprone</groupId>
-                                        <artifactId>error_prone_annotations</artifactId>
-                                        <optional>true</optional>
-                                        <version>${errorprone.version}</version>
-                                    </dependency>
-
-                                    <dependency>
-                                        <groupId>com.google.code.findbugs</groupId>
-                                        <artifactId>jsr305</artifactId>
-                                        <version>${jsr305.version}</version>
-                                    </dependency>
-
-
-                                    <dependency>
                                         <groupId>io.vertx</groupId>
                                         <artifactId>vertx-codegen</artifactId>
                                         <version>4.5.36</version>
@@ -329,31 +308,11 @@
                                         <version>24.2.2</version>
                                     </dependency>
                                     <dependency>
-                                        <groupId>io.netty</groupId>
-                                        <artifactId>netty-transport-native-epoll</artifactId>
-                                        <version>4.2.20.Final</version>
-                                    </dependency>
-                                    <dependency>
-                                        <groupId>jakarta.enterprise</groupId>
-                                        <artifactId>jakarta.enterprise.cdi-api</artifactId>
-                                        <optional>true</optional>
-                                        <scope>provided</scope>
-                                        <version>${jakarta.cdi.api.version}</version>
-                                    </dependency>
-                                    <dependency>
                                         <groupId>tools.jackson.dataformat</groupId>
                                         <artifactId>jackson-dataformat-xml</artifactId>
                                         <optional>true</optional>
                                         <scope>provided</scope>
                                         <version>${jackson.version}</version>
-                                    </dependency>
-
-                                    <dependency>
-                                        <groupId>jakarta.json</groupId>
-                                        <artifactId>jakarta.json-api</artifactId>
-                                        <optional>true</optional>
-                                        <scope>provided</scope>
-                                        <version>${jakarta.json.version}</version>
                                     </dependency>
 
                                     <dependency>

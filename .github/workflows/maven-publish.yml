@@ -1,4 +1,4 @@
-name: GuicedEE Parent Module
+name: Guiced Parent Module
 on:
   workflow_dispatch:
     inputs:
@@ -21,6 +21,6 @@ jobs:
     uses: GuicedEE/Workflows/.github/workflows/bom.yml@master
     with:
       baseDir: ''
-      name: 'GuicedEE Parent POM'
+      name: 'Guiced Parent POM'
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
