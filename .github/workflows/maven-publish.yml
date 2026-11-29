@@ -7,6 +7,7 @@ on:
         description: Run a release to maven central
         default: false
   push:
+    branches: [main, master]
 env:
   GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
   MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
@@ -22,5 +23,6 @@ jobs:
     with:
       baseDir: ''
       name: 'Guiced Parent POM'
+      snapshotOnly: ${{ github.event_name == 'push' }}
       publishToCentral: ${{inputs.centralRelease}}
     secrets: inherit
