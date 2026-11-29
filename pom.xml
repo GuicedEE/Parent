@@ -51,7 +51,7 @@
 
         <project.scm.nameUrl>/GuicedEE/Parent</project.scm.nameUrl>
 
-        <guicedee.version>2.7.0-SNAPSHOT</guicedee.version>
+        <guiced.version>2.7.0-SNAPSHOT</guiced.version>
         <ignore.moditect>false</ignore.moditect>
         <flatten.pom>false</flatten.pom>
         <module.file.location>src/moditect/module-info.java</module.file.location>
@@ -81,14 +81,14 @@
             <dependency>
                 <groupId>guiced.net</groupId>
                 <artifactId>bom</artifactId>
-                <version>${guicedee.version}</version>
+                <version>${guiced.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
             <dependency>
                 <groupId>guiced.net</groupId>
                 <artifactId>tests-bom</artifactId>
-                <version>${guicedee.version}</version>
+                <version>${guiced.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
