@@ -24,3 +24,29 @@ The Guiced Parent POM centralizes plugin management, encoding, Java toolchain, a
 ## 📝 License & Contributions
 - License: Apache 2.0
 - Contributions: Issues/PRs welcome.
+
+## Inherited test coverage
+
+Run `mvn clean verify -Pcoverage` in the consuming module. JaCoCo sets
+`argLine` before test forks start. Surefire and Failsafe evaluate it late.
+Without coverage the default is empty. Both phases append to the module's
+execution data and verify writes `target/site/jacoco/jacoco.xml`.
+Bind Failsafe integration-test and verify in modules with integration tests.
+Use forked JVMs and retain source and line debug information.
+
+A child plugin configuration replaces the inherited argument list. Keep
+the late token exactly once alongside existing opens and exclusions in
+each overridden test plugin, for example
+
+```xml
+<argLine>@{argLine} --add-opens java.base/java.lang=ALL-UNNAMED</argLine>
+```
+
+Client already uses this convention. Guiced-Vert.x pairs an explicit
+prepare-agent propertyName with `@{jacocoArgLine}`. Keep that pair together
+or migrate both settings together. Do not add a second agent. Remote
+consumers need the updated parent snapshot published and refreshed first.
+
+Run `python factory/scenarios/Parent-4/verify.py` to check inactive forks,
+the deliberately broken override, inherited defaults and the corrected
+override. The fixture resolves the local parent by relative path.

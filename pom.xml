@@ -48,6 +48,8 @@
     </developers>
 
     <properties>
+        <!-- Late evaluation in test forks, empty without coverage. -->
+        <argLine/>
 
         <project.scm.nameUrl>/GuicedEE/Parent</project.scm.nameUrl>
 
@@ -513,8 +515,18 @@
 
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-failsafe-plugin</artifactId>
+                    <configuration>
+                        <argLine>@{argLine}</argLine>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-surefire-plugin</artifactId>
                     <version>${maven.surefire.version}</version>
+                    <configuration>
+                        <argLine>@{argLine}</argLine>
+                    </configuration>
                     <dependencies>
                         <dependency>
                             <groupId>org.junit.jupiter</groupId>
@@ -710,12 +722,17 @@
                         <executions>
                             <execution>
                                 <id>prepare-agent</id>
+                                <configuration>
+                                    <propertyName>argLine</propertyName>
+                                    <append>true</append>
+                                </configuration>
                                 <goals>
                                     <goal>prepare-agent</goal>
                                 </goals>
                             </execution>
                             <execution>
                                 <id>report</id>
+                                <phase>verify</phase>
                                 <goals>
                                     <goal>report</goal>
                                 </goals>
