@@ -9,7 +9,7 @@ The Guiced Parent POM centralizes plugin management, encoding, Java toolchain, a
 ## 🔧 Usage (Maven)
 ```
 <parent>
-  <groupId>guiced.net</groupId>
+  <groupId>com.guicedee</groupId>
   <artifactId>parent</artifactId>
   <version>${guiced.version}</version>
 </parent>
